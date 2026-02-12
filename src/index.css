@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    @apply bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100;
+  }
+}
+
+@layer utilities {
+  .soft-shadow {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+  }
+  .record-glow {
+    box-shadow: 0 0 0 0 rgba(25, 127, 230, 0.2);
+    transition: all 0.3s ease;
+  }
+  .record-glow:hover {
+    box-shadow: 0 0 0 15px rgba(25, 127, 230, 0.1);
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+  }
+  .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+  }
+}
+
+/* Animations */
+.wave-pulse {
+  animation: pulse-ring 3s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 0.2; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+.wave-pulse-delayed {
+  animation: pulse-ring 4s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite 1s;
+}
+.recording-dot {
+  animation: blink 1s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.waveform-bar {
+  transition: height 0.3s ease;
+}
